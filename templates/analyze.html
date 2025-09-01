@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}Analyze Content - Misinformation Detector{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <h1 class="display-5">
+                    <i class="fas fa-search text-info me-2"></i>
+                    Content Analysis
+                </h1>
+                <p class="lead text-muted">
+                    Analyze text or web content for potential misinformation indicators
+                </p>
+            </div>
+
+            <!-- Analysis Form -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-file-text me-2"></i>
+                        Choose Content Type
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" id="analysisForm">
+                        <!-- Content Type Selection -->
+                        <div class="mb-4">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="content_type" id="textContent" value="text" checked>
+                                        <label class="form-check-label" for="textContent">
+                                            <i class="fas fa-align-left me-2"></i>
+                                            <strong>Text Analysis</strong>
+                                            <br>
+                                            <small class="text-muted">Paste text content directly</small>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="content_type" id="urlContent" value="url">
+                                        <label class="form-check-label" for="urlContent">
+                                            <i class="fas fa-link me-2"></i>
+                                            <strong>URL Analysis</strong>
+                                            <br>
+                                            <small class="text-muted">Analyze content from a web page</small>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Text Input Section -->
+                        <div id="textSection" class="content-section">
+                            <div class="mb-3">
+                                <label for="textContentArea" class="form-label">
+                                    <i class="fas fa-keyboard me-2"></i>
+                                    Text Content
+                                </label>
+                                <textarea 
+                                    class="form-control" 
+                                    id="textContentArea" 
+                                    name="text_content" 
+                                    rows="8" 
+                                    placeholder="Paste the text content you want to analyze here..."
+                                ></textarea>
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Minimum 10 characters required for analysis
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- URL Input Section -->
+                        <div id="urlSection" class="content-section d-none">
+                            <div class="mb-3">
+                                <label for="urlInput" class="form-label">
+                                    <i class="fas fa-globe me-2"></i>
+                                    Web Page URL
+                                </label>
+                                <input 
+                                    type="url" 
+                                    class="form-control" 
+                                    id="urlInput" 
+                                    name="url_content" 
+                                    placeholder="https://example.com/article"
+                                >
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Enter a complete URL starting with http:// or https://
+                                </div>
+                            </div>
+                            
+                            <!-- URL Analysis Info -->
+                            <div class="alert alert-info">
+                                <h6 class="alert-heading">
+                                    <i class="fas fa-lightbulb me-2"></i>
+                                    URL Analysis Tips
+                                </h6>
+                                <ul class="mb-0 small">
+                                    <li>Works with news articles, blog posts, and social media posts</li>
+                                    <li>Content will be extracted automatically from the webpage</li>
+                                    <li>Some sites may block automated access</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg" id="analyzeBtn">
+                                <i class="fas fa-cogs me-2"></i>
+                                <span id="btnText">Analyze Content</span>
+                                <div class="spinner-border spinner-border-sm ms-2 d-none" id="loadingSpinner"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Analysis Information -->
+            <div class="card mt-4">
+                <div class="card-header bg-info text-dark">
+                    <h6 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        What We Analyze
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <h6 class="text-info">
+                                <i class="fas fa-heart me-2"></i>
+                                Sentiment Analysis
+                            </h6>
+                            <ul class="small text-muted">
+                                <li>Emotional tone detection</li>
+                                <li>Bias indicators</li>
+                                <li>Objectivity assessment</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-info">
+                                <i class="fas fa-tags me-2"></i>
+                                Entity Recognition
+                            </h6>
+                            <ul class="small text-muted">
+                                <li>People, places, organizations</li>
+                                <li>Fact verification points</li>
+                                <li>Source credibility checks</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-info">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                Pattern Detection
+                            </h6>
+                            <ul class="small text-muted">
+                                <li>Urgency and pressure tactics</li>
+                                <li>Emotional manipulation</li>
+                                <li>Misleading language patterns</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-info">
+                                <i class="fas fa-certificate me-2"></i>
+                                Credibility Score
+                            </h6>
+                            <ul class="small text-muted">
+                                <li>Overall trustworthiness rating</li>
+                                <li>Risk level assessment</li>
+                                <li>Verification suggestions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const textRadio = document.getElementById('textContent');
+    const urlRadio = document.getElementById('urlContent');
+    const textSection = document.getElementById('textSection');
+    const urlSection = document.getElementById('urlSection');
+    const form = document.getElementById('analysisForm');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const btnText = document.getElementById('btnText');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+
+    // Handle content type switching
+    function toggleContentSections() {
+        if (textRadio.checked) {
+            textSection.classList.remove('d-none');
+            urlSection.classList.add('d-none');
+        } else {
+            textSection.classList.add('d-none');
+            urlSection.classList.remove('d-none');
+        }
+    }
+
+    textRadio.addEventListener('change', toggleContentSections);
+    urlRadio.addEventListener('change', toggleContentSections);
+
+    // Handle form submission
+    form.addEventListener('submit', function(e) {
+        const contentType = document.querySelector('input[name="content_type"]:checked').value;
+        let content = '';
+
+        if (contentType === 'text') {
+            content = document.getElementById('textContentArea').value.trim();
+        } else {
+            content = document.getElementById('urlInput').value.trim();
+        }
+
+        if (content.length < 10) {
+            e.preventDefault();
+            alert('Please provide content with at least 10 characters for analysis.');
+            return;
+        }
+
+        // Show loading state
+        analyzeBtn.disabled = true;
+        btnText.textContent = 'Analyzing...';
+        loadingSpinner.classList.remove('d-none');
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Misinformation Detector{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Hero Section -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <div class="card bg-primary text-white">
+                <div class="card-body py-5">
+                    <i class="fas fa-shield-alt fa-3x mb-3"></i>
+                    <h1 class="display-4 fw-bold">Combat Misinformation</h1>
+                    <p class="lead">
+                        Use AI-powered analysis to detect potential misinformation and learn to identify credible content
+                    </p>
+                    <div class="mt-4">
+                        <a href="{{ url_for('analyze') }}" class="btn btn-light btn-lg me-3">
+                            <i class="fas fa-search me-2"></i>Start Analysis
+                        </a>
+                        <a href="{{ url_for('education') }}" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-graduation-cap me-2"></i>Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="text-info mb-3">
+                        <i class="fas fa-brain fa-2x"></i>
+                    </div>
+                    <h5 class="card-title">AI-Powered Analysis</h5>
+                    <p class="card-text text-muted">
+                        Advanced natural language processing to analyze content sentiment, entities, and patterns commonly associated with misinformation.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="text-success mb-3">
+                        <i class="fas fa-graduation-cap fa-2x"></i>
+                    </div>
+                    <h5 class="card-title">Educational Resources</h5>
+                    <p class="card-text text-muted">
+                        Learn about common misinformation techniques and how to verify sources using established fact-checking methods.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="text-warning mb-3">
+                        <i class="fas fa-chart-line fa-2x"></i>
+                    </div>
+                    <h5 class="card-title">Credibility Scoring</h5>
+                    <p class="card-text text-muted">
+                        Get detailed credibility scores with explanations about what factors influence content trustworthiness.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h2 class="text-center mb-4">How It Works</h2>
+            <div class="row g-4">
+                <div class="col-md-3 text-center">
+                    <div class="bg-info text-dark rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">1</span>
+                    </div>
+                    <h6>Input Content</h6>
+                    <p class="text-muted small">Paste text or enter a URL for analysis</p>
+                </div>
+                
+                <div class="col-md-3 text-center">
+                    <div class="bg-info text-dark rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">2</span>
+                    </div>
+                    <h6>AI Analysis</h6>
+                    <p class="text-muted small">Google Cloud AI analyzes patterns and sentiment</p>
+                </div>
+                
+                <div class="col-md-3 text-center">
+                    <div class="bg-info text-dark rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">3</span>
+                    </div>
+                    <h6>Get Results</h6>
+                    <p class="text-muted small">Receive credibility score and detailed analysis</p>
+                </div>
+                
+                <div class="col-md-3 text-center">
+                    <div class="bg-info text-dark rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">4</span>
+                    </div>
+                    <h6>Learn & Verify</h6>
+                    <p class="text-muted small">Use educational resources to fact-check</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-8 text-center">
+            <div class="card border-info">
+                <div class="card-body">
+                    <h5 class="card-title text-info">Ready to Start?</h5>
+                    <p class="card-text">
+                        Begin analyzing content for potential misinformation and improve your digital literacy skills.
+                    </p>
+                    <a href="{{ url_for('analyze') }}" class="btn btn-info">
+                        <i class="fas fa-arrow-right me-2"></i>Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

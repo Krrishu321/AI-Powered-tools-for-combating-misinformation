@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - Misinformation Detector{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <h1 class="display-5">
+                    <i class="fas fa-chart-line text-info me-2"></i>
+                    Analysis Results
+                </h1>
+                <p class="text-muted">
+                    Analysis completed on {{ result.timestamp.strftime('%B %d, %Y at %I:%M %p') }}
+                </p>
+            </div>
+
+            <!-- Credibility Score Card -->
+            <div class="row mb-4">
+                <div class="col-md-8 mx-auto">
+                    <div class="card 
+                        {% if result.risk_level == 'low' %}border-success
+                        {% elif result.risk_level == 'medium' %}border-warning
+                        {% else %}border-danger{% endif %}">
+                        <div class="card-header text-center 
+                            {% if result.risk_level == 'low' %}bg-success text-white
+                            {% elif result.risk_level == 'medium' %}bg-warning text-dark
+                            {% else %}bg-danger text-white{% endif %}">
+                            <h4 class="mb-0">
+                                <i class="fas fa-shield-alt me-2"></i>
+                                Credibility Score: {{ "%.1f"|format(result.credibility_score * 100) }}%
+                            </h4>
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6>Risk Level</h6>
+                                    <span class="badge 
+                                        {% if result.risk_level == 'low' %}bg-success
+                                        {% elif result.risk_level == 'medium' %}bg-warning text-dark
+                                        {% else %}bg-danger{% endif %} fs-6">
+                                        {{ result.risk_level.title() }} Risk
+                                    </span>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>Content Type</h6>
+                                    <span class="text-muted">
+                                        <i class="fas fa-{{ 'link' if result.content_type == 'url' else 'file-text' }} me-1"></i>
+                                        {{ result.content_type.title() }}
+                                    </span>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>Patterns Found</h6>
+                                    <span class="text-muted">
+                                        <i class="fas fa-search me-1"></i>
+                                        {{ detected_patterns|length }} Pattern{{ 's' if detected_patterns|length != 1 else '' }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div class="mt-3">
+                                <div class="progress" style="height: 25px;">
+                                    <div class="progress-bar 
+                                        {% if result.risk_level == 'low' %}bg-success
+                                        {% elif result.risk_level == 'medium' %}bg-warning
+                                        {% else %}bg-danger{% endif %}"
+                                        style="width: {{ result.credibility_score * 100 }}%">
+                                        {{ "%.1f"|format(result.credibility_score * 100) }}%
+                                    </div>
+                                </div>
+                                <small class="text-muted mt-1 d-block">
+                                    Higher scores indicate more credible content
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Original Content Info -->
+            {% if result.original_url %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-globe me-2"></i>
+                        Source Information
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <p class="mb-2"><strong>Original URL:</strong></p>
+                    <p class="text-break">
+                        <a href="{{ result.original_url }}" target="_blank" rel="noopener noreferrer" class="text-info">
+                            {{ result.original_url }}
+                            <i class="fas fa-external-link-alt ms-1 small"></i>
+                        </a>
+                    </p>
+                    <div class="alert alert-info small">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Always verify information by checking multiple reliable sources and the original context.
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Detected Patterns -->
+            {% if detected_patterns %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Detected Patterns
+                    </h6>
+                </div>
+                <div class="card-body">
+                    {% for pattern in detected_patterns %}
+                    <div class="alert 
+                        {% if pattern.severity == 'high' %}alert-danger
+                        {% elif pattern.severity == 'medium' %}alert-warning
+                        {% else %}alert-info{% endif %} mb-3">
+                        <h6 class="alert-heading">
+                            <i class="fas fa-
+                                {% if pattern.severity == 'high' %}times-circle
+                                {% elif pattern.severity == 'medium' %}exclamation-triangle
+                                {% else %}info-circle{% endif %} me-2"></i>
+                            {{ pattern.pattern }}
+                            <span class="badge 
+                                {% if pattern.severity == 'high' %}bg-danger
+                                {% elif pattern.severity == 'medium' %}bg-warning text-dark
+                                {% else %}bg-info{% endif %} ms-2">
+                                {{ pattern.severity.title() }}
+                            </span>
+                        </h6>
+                        <p class="mb-0">{{ pattern.description }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Credibility Indicators -->
+            {% if analysis_details.credibility_indicators %}
+            <div class="row mb-4">
+                <!-- Positive Indicators -->
+                {% if analysis_details.credibility_indicators.positive_indicators %}
+                <div class="col-md-4 mb-3">
+                    <div class="card border-success h-100">
+                        <div class="card-header bg-success text-white">
+                            <h6 class="mb-0">
+                                <i class="fas fa-check-circle me-2"></i>
+                                Positive Indicators
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                {% for indicator in analysis_details.credibility_indicators.positive_indicators %}
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    <small>{{ indicator }}</small>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Negative Indicators -->
+                {% if analysis_details.credibility_indicators.negative_indicators %}
+                <div class="col-md-4 mb-3">
+                    <div class="card border-danger h-100">
+                        <div class="card-header bg-danger text-white">
+                            <h6 class="mb-0">
+                                <i class="fas fa-times-circle me-2"></i>
+                                Concerns Found
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                {% for indicator in analysis_details.credibility_indicators.negative_indicators %}
+                                <li class="mb-2">
+                                    <i class="fas fa-times text-danger me-2"></i>
+                                    <small>{{ indicator }}</small>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Neutral Indicators -->
+                {% if analysis_details.credibility_indicators.neutral_indicators %}
+                <div class="col-md-4 mb-3">
+                    <div class="card border-info h-100">
+                        <div class="card-header bg-info text-dark">
+                            <h6 class="mb-0">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Content Details
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                {% for indicator in analysis_details.credibility_indicators.neutral_indicators %}
+                                <li class="mb-2">
+                                    <i class="fas fa-info text-info me-2"></i>
+                                    <small>{{ indicator }}</small>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Detailed Analysis -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-microscope me-2"></i>
+                        Detailed Analysis
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Sentiment Analysis -->
+                        {% if analysis_details.sentiment_analysis and analysis_details.sentiment_analysis.score is defined %}
+                        <div class="col-md-6 mb-3">
+                            <h6 class="text-info">
+                                <i class="fas fa-heart me-2"></i>
+                                Sentiment Analysis
+                            </h6>
+                            <p class="small mb-2">
+                                <strong>Sentiment Score:</strong> 
+                                <span class="{% if analysis_details.sentiment_analysis.score > 0.1 %}text-success
+                                      {% elif analysis_details.sentiment_analysis.score < -0.1 %}text-danger
+                                      {% else %}text-muted{% endif %}">
+                                    {{ "%.2f"|format(analysis_details.sentiment_analysis.score) }}
+                                </span>
+                            </p>
+                            <p class="small mb-2">
+                                <strong>Magnitude:</strong> {{ "%.2f"|format(analysis_details.sentiment_analysis.magnitude) }}
+                            </p>
+                            <small class="text-muted">
+                                {% if analysis_details.sentiment_analysis.score > 0.3 %}
+                                    Positive sentiment detected
+                                {% elif analysis_details.sentiment_analysis.score < -0.3 %}
+                                    Negative sentiment detected
+                                {% else %}
+                                    Neutral sentiment
+                                {% endif %}
+                            </small>
+                        </div>
+                        {% endif %}
+
+                        <!-- Entity Analysis -->
+                        {% if analysis_details.entity_analysis and analysis_details.entity_analysis.entities %}
+                        <div class="col-md-6 mb-3">
+                            <h6 class="text-info">
+                                <i class="fas fa-tags me-2"></i>
+                                Key Entities ({{ analysis_details.entity_analysis.entities|length }})
+                            </h6>
+                            {% for entity in analysis_details.entity_analysis.entities[:5] %}
+                            <div class="mb-1">
+                                <small>
+                                    <strong>{{ entity.name }}</strong> 
+                                    <span class="badge bg-secondary">{{ entity.type }}</span>
+                                </small>
+                            </div>
+                            {% endfor %}
+                            {% if analysis_details.entity_analysis.entities|length > 5 %}
+                            <small class="text-muted">
+                                ...and {{ analysis_details.entity_analysis.entities|length - 5 }} more entities
+                            </small>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="card">
+                <div class="card-header bg-info text-dark">
+                    <h6 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Recommended Next Steps
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Verification Tips:</h6>
+                            <ul class="small">
+                                <li>Cross-reference with multiple reliable sources</li>
+                                <li>Check the publication date and context</li>
+                                <li>Look for original sources and citations</li>
+                                <li>Verify images and videos using reverse search</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Learn More:</h6>
+                            <ul class="small">
+                                <li><a href="{{ url_for('education') }}" class="text-info">Educational resources</a></li>
+                                <li>Practice identifying misinformation patterns</li>
+                                <li>Understand common manipulation techniques</li>
+                                <li>Develop critical thinking skills</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-center mt-4">
+                <a href="{{ url_for('analyze') }}" class="btn btn-primary me-2">
+                    <i class="fas fa-search me-2"></i>
+                    Analyze Another
+                </a>
+                <a href="{{ url_for('education') }}" class="btn btn-info">
+                    <i class="fas fa-graduation-cap me-2"></i>
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

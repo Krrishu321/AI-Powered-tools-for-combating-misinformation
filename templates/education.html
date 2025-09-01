@@ -1,0 +1,394 @@
+{% extends "base.html" %}
+
+{% block title %}Educational Resources - Misinformation Detector{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-4">
+            <i class="fas fa-graduation-cap text-info me-2"></i>
+            Digital Literacy Education
+        </h1>
+        <p class="lead text-muted">
+            Learn to identify misinformation and develop critical thinking skills for the digital age
+        </p>
+    </div>
+
+    <!-- Quick Tips Card -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card border-info">
+                <div class="card-header bg-info text-dark">
+                    <h5 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Quick Verification Checklist
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-info">Before Sharing:</h6>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Check the source and author credibility
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Look for publication date and context
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Cross-reference with reliable sources
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-info">Red Flags:</h6>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                    Extreme emotional language
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                    Urgency to share immediately
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                    No credible sources cited
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Education Sections -->
+    <div class="row g-4">
+        <!-- Common Misinformation Patterns -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-eye me-2"></i>
+                        Common Misinformation Patterns
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="patternsAccordion">
+                        <!-- Emotional Manipulation -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="emotional">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEmotional">
+                                    <i class="fas fa-heart text-danger me-2"></i>
+                                    Emotional Manipulation
+                                </button>
+                            </h2>
+                            <div id="collapseEmotional" class="accordion-collapse collapse" data-bs-parent="#patternsAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>What it is:</strong> Using strong emotions to bypass critical thinking.</p>
+                                    <p><strong>Look for:</strong></p>
+                                    <ul>
+                                        <li>Extreme language (shocking, unbelievable, outrageous)</li>
+                                        <li>Appeals to fear, anger, or outrage</li>
+                                        <li>Stories designed to make you feel strongly</li>
+                                    </ul>
+                                    <p><strong>How to counter:</strong> Pause and fact-check before reacting emotionally.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- False Urgency -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="urgency">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUrgency">
+                                    <i class="fas fa-clock text-warning me-2"></i>
+                                    False Urgency
+                                </button>
+                            </h2>
+                            <div id="collapseUrgency" class="accordion-collapse collapse" data-bs-parent="#patternsAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>What it is:</strong> Creating artificial time pressure to prevent verification.</p>
+                                    <p><strong>Look for:</strong></p>
+                                    <ul>
+                                        <li>"Share before it gets deleted!"</li>
+                                        <li>"Act now or it will be too late!"</li>
+                                        <li>Breaking news without official sources</li>
+                                    </ul>
+                                    <p><strong>How to counter:</strong> Take time to verify, even for "urgent" news.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- False Authority -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="authority">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAuthority">
+                                    <i class="fas fa-user-tie text-primary me-2"></i>
+                                    False Authority
+                                </button>
+                            </h2>
+                            <div id="collapseAuthority" class="accordion-collapse collapse" data-bs-parent="#patternsAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>What it is:</strong> Claiming expertise or citing fake experts.</p>
+                                    <p><strong>Look for:</strong></p>
+                                    <ul>
+                                        <li>"Doctors don't want you to know..."</li>
+                                        <li>Unnamed experts or sources</li>
+                                        <li>Credentials that don't match the topic</li>
+                                    </ul>
+                                    <p><strong>How to counter:</strong> Verify expert credentials and check multiple sources.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cherry Picking -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="cherry">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCherry">
+                                    <i class="fas fa-search text-info me-2"></i>
+                                    Cherry Picking Data
+                                </button>
+                            </h2>
+                            <div id="collapseCherry" class="accordion-collapse collapse" data-bs-parent="#patternsAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>What it is:</strong> Selecting only data that supports a predetermined conclusion.</p>
+                                    <p><strong>Look for:</strong></p>
+                                    <ul>
+                                        <li>Statistics without context</li>
+                                        <li>Isolated studies contradicting consensus</li>
+                                        <li>Graphs with misleading scales</li>
+                                    </ul>
+                                    <p><strong>How to counter:</strong> Look for comprehensive data and peer-reviewed sources.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verification Techniques -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        Verification Techniques
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <!-- Source Checking -->
+                        <div class="col-12">
+                            <div class="border rounded p-3">
+                                <h6 class="text-info">
+                                    <i class="fas fa-newspaper me-2"></i>
+                                    Source Verification
+                                </h6>
+                                <ul class="small mb-0">
+                                    <li>Check the website's About page</li>
+                                    <li>Look for contact information</li>
+                                    <li>Verify author credentials</li>
+                                    <li>Check publication date relevance</li>
+                                    <li>Look for editorial standards</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Cross-Referencing -->
+                        <div class="col-12">
+                            <div class="border rounded p-3">
+                                <h6 class="text-info">
+                                    <i class="fas fa-exchange-alt me-2"></i>
+                                    Cross-Referencing
+                                </h6>
+                                <ul class="small mb-0">
+                                    <li>Check multiple reliable news sources</li>
+                                    <li>Look for original reporting vs. aggregation</li>
+                                    <li>Verify quotes and statistics</li>
+                                    <li>Check fact-checking websites</li>
+                                    <li>Look for official statements</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Image & Video Verification -->
+                        <div class="col-12">
+                            <div class="border rounded p-3">
+                                <h6 class="text-info">
+                                    <i class="fas fa-camera me-2"></i>
+                                    Media Verification
+                                </h6>
+                                <ul class="small mb-0">
+                                    <li>Use reverse image search (Google Images)</li>
+                                    <li>Check metadata for tampering signs</li>
+                                    <li>Look for image context and date</li>
+                                    <li>Verify location claims</li>
+                                    <li>Check for deepfakes or manipulation</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Social Media Verification -->
+                        <div class="col-12">
+                            <div class="border rounded p-3">
+                                <h6 class="text-info">
+                                    <i class="fas fa-share-alt me-2"></i>
+                                    Social Media Tips
+                                </h6>
+                                <ul class="small mb-0">
+                                    <li>Check account verification status</li>
+                                    <li>Look at account history and followers</li>
+                                    <li>Be wary of anonymous accounts</li>
+                                    <li>Check post engagement patterns</li>
+                                    <li>Verify screenshots and quotes</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reliable Sources Section -->
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bookmark me-2"></i>
+                        Reliable Fact-Checking Resources
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <h6 class="text-info">International Fact-Checkers</h6>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Snopes
+                                    <small class="text-muted">General fact-checking</small>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    FactCheck.org
+                                    <small class="text-muted">Political claims</small>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    PolitiFact
+                                    <small class="text-muted">Political statements</small>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Reuters Fact Check
+                                    <small class="text-muted">News verification</small>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-info">Indian Fact-Checkers</h6>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Alt News
+                                    <small class="text-muted">Indian content</small>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    BOOM Live
+                                    <small class="text-muted">Regional languages</small>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    The Quint WebQoof
+                                    <small class="text-muted">Social media claims</small>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    India Today Fact Check
+                                    <small class="text-muted">Breaking news</small>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-info">Verification Tools</h6>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Google Reverse Image Search
+                                    <small class="text-muted">Image verification</small>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    TinEye
+                                    <small class="text-muted">Image tracking</small>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Wayback Machine
+                                    <small class="text-muted">Website history</small>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    InVID Plugin
+                                    <small class="text-muted">Video verification</small>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Best Practices -->
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="card bg-success text-white">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-star me-2"></i>
+                        Best Practices for Digital Citizens
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Before Sharing:</h6>
+                            <ul>
+                                <li>Verify the source and author</li>
+                                <li>Check publication date</li>
+                                <li>Cross-reference with reliable sources</li>
+                                <li>Consider the motivation behind the content</li>
+                                <li>Look for supporting evidence</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Develop Critical Thinking:</h6>
+                            <ul>
+                                <li>Question extraordinary claims</li>
+                                <li>Consider alternative explanations</li>
+                                <li>Be aware of your own biases</li>
+                                <li>Seek diverse perspectives</li>
+                                <li>Stay updated on current misinformation trends</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center mt-5">
+        <div class="card border-info">
+            <div class="card-body">
+                <h5 class="card-title text-info">Ready to Practice?</h5>
+                <p class="card-text">
+                    Use what you've learned to analyze content and improve your misinformation detection skills.
+                </p>
+                <a href="{{ url_for('analyze') }}" class="btn btn-info btn-lg">
+                    <i class="fas fa-search me-2"></i>
+                    Start Analyzing Content
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
